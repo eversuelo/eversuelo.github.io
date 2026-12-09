@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>everardo@torres ~ $ ./hack</title>
-  <meta name="description" content="Terminal lab de Everardo Torres — proyectos, CV y repos. Sitio principal: everardotorres.com" />
+  <title>Everardo Torres — DevOps Engineer · lab</title>
+  <meta name="description" content="Everardo Torres — DevOps Engineer (Azure/AKS, Terraform, observabilidad), full stack de origen. Stack, forma de operar, experiencia y repos. Sitio principal: everardotorres.com" />
   <link rel="canonical" href="https://eversuelo.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -316,6 +316,130 @@
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--green-dim); }
+
+    /* ── 2026.12 · ops console ───────────────────────────────────────────── */
+    a:focus-visible, .btn:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .hero h1 small {
+      display: block;
+      font-size: 0.42em;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: var(--amber);
+      margin-top: 6px;
+    }
+    .lede { margin: 0 0 10px; max-width: 78ch; }
+    .lede.dim { color: var(--muted); margin: 0; }
+    .hl { color: var(--green); }
+
+    /* Status strip: quién, qué, dónde, de un vistazo */
+    .status {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 18px 0 4px;
+      background: var(--bg);
+    }
+    @media (min-width: 720px) { .status { grid-template-columns: repeat(4, 1fr); } }
+    .status div { padding: 10px 14px; border-top: 1px solid var(--border); }
+    .status div:first-child { border-top: none; }
+    @media (min-width: 720px) {
+      .status div { border-top: none; border-left: 1px solid var(--border); }
+      .status div:first-child { border-left: none; }
+    }
+    .status dt { color: var(--muted); font-size: 11px; letter-spacing: 1.5px; }
+    .status dd { margin: 2px 0 0; color: #eafff0; font-size: 13.5px; }
+    .status dd::before { content: '● '; color: var(--green); font-size: 10px; vertical-align: 1px; }
+
+    /* Stack por capas: de la nube a la aplicación */
+    .layers { display: grid; gap: 0; margin: 0; }
+    .layer {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px 16px;
+      padding: 12px 0;
+      border-top: 1px dashed var(--border);
+    }
+    .layer:first-child { border-top: none; padding-top: 0; }
+    @media (min-width: 720px) { .layer { grid-template-columns: 210px 1fr; align-items: start; } }
+    .layer dt { color: var(--amber); font-size: 12px; letter-spacing: 1px; padding-top: 4px; }
+    .layer dd { margin: 0; }
+
+    /* Principios de operación */
+    .principles { list-style: none; counter-reset: p; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .principles li {
+      counter-increment: p;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 2px 8px;
+      font-size: 14px;
+    }
+    .principles li::before { content: counter(p, decimal-leading-zero); color: var(--green-dim); grid-row: span 2; }
+    .principles b { color: #eafff0; font-weight: 600; }
+    .principles span { color: var(--muted); font-size: 13px; }
+
+    /* Proyectos curados (profile-data) */
+    .proj-list { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .proj-list { grid-template-columns: 1fr 1fr; } }
+    .proj {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .proj:hover { border-color: var(--green-dim); }
+    .proj-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+    .proj-name { color: var(--green); font-weight: 700; font-size: 15px; }
+    .proj-name a { color: inherit; }
+    .st { font-size: 11px; letter-spacing: 1px; padding: 1px 7px; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); white-space: nowrap; }
+    .st.live { color: #0a0e0a; background: var(--green); border-color: var(--green); font-weight: 700; }
+    .st.active { color: var(--green); border-color: var(--green-dim); }
+    .proj-tag { color: var(--text); font-size: 13.5px; margin: 0; }
+    .proj-meta { color: var(--muted); font-size: 12px; margin: 0; }
+
+    details.more { margin-top: 18px; border-top: 1px dashed var(--border); padding-top: 14px; }
+    details.more summary { cursor: pointer; color: var(--amber); font-size: 13px; list-style: none; }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary::before { content: '+ '; color: var(--green); }
+    details.more[open] summary::before { content: '- '; }
+    details.more .note { color: var(--muted); font-size: 12px; margin: 10px 0 12px; }
+    .repo-group { color: var(--amber); font-size: 12px; letter-spacing: 1px; grid-column: 1 / -1; margin-top: 6px; }
+
+    .learn { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 14px; }
+    .learn li { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
+    @media (min-width: 720px) { .learn li { grid-template-columns: 260px 1fr; } }
+    .learn b { color: #eafff0; font-weight: 500; }
+    .learn span { color: var(--muted); font-size: 13px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html, body { scroll-behavior: auto; }
+      .cursor { animation: none; }
+      .btn { transition: none; }
+    }
+
+    /* Móvil: la barra es sticky, así que no puede comerse media pantalla.
+       La navegación pasa a una sola fila con scroll horizontal. */
+    .ascii { font-size: clamp(6px, 1.8vw, 11px); }
+    @media (max-width: 719px) {
+      .topbar { flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; }
+      .topbar nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        gap: 18px;
+        scrollbar-width: none;
+      }
+      .topbar nav::-webkit-scrollbar { display: none; }
+      .topbar nav a { white-space: nowrap; padding: 8px 0; }
+    }
   </style>
 </head>
 <body>
@@ -325,9 +449,10 @@
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
       </div>
       <div class="path"><b>everardo@torres</b>:<span style="color:var(--blue)">~/lab</span>$</div>
-      <nav>
+      <nav aria-label="Secciones">
         <a href="#about">about</a>
-        <a href="#cv">cv</a>
+        <a href="#stack">stack</a>
+        <a href="#ops">ops</a>
         <a href="#experience">experience</a>
         <a href="#repos">repos</a>
         <a href="#contact">contact</a>
@@ -342,10 +467,19 @@
 | |___ \ V /  __/ | | (_| | |  | | (_) |   | | (_) | |  | | |  __/\__ \
 |_____| \_/ \___|_|  \__,_|_|  |_|\___/    |_|\___/|_|  |_|  \___||___/</pre>
       <div class="prompt">
-        <span class="user">everardo</span>@<span class="host">torres</span>:~$ <span id="typed" class="typed"></span><span class="cursor"></span>
+        <span class="user">everardo</span>@<span class="host">torres</span>:~$ <span id="typed" class="typed"></span><span class="cursor" aria-hidden="true"></span>
       </div>
-      <h1>$ ./hack --target portfolio</h1>
-      <p class="tag"># Lab page. Repos, CV y experimentos. El sitio principal está abajo ↓</p>
+      <h1>Everardo Torres <small>// DEVOPS ENGINEER · FULL STACK DE ORIGEN</small></h1>
+      <p class="tag"># Lab page: stack, forma de operar, experiencia y repos. El sitio completo está en everardotorres.com</p>
+
+      <!-- profile-data:start:status -->
+      <dl class="status">
+        <div><dt>ROLE</dt><dd>DevOps Engineer (primer DevOps de la empresa)</dd></div>
+        <div><dt>PATH</dt><dd>Full Stack → DevOps · 3+ años en producción</dd></div>
+        <div><dt>NOW</dt><dd>Customs City Platform · AtmosphereCraft · tesis</dd></div>
+        <div><dt>BASE</dt><dd>Zapopan, Jalisco, México · remoto</dd></div>
+      </dl>
+      <!-- profile-data:end:status -->
 
       <div class="main-site">
         <div>
@@ -357,8 +491,8 @@
       </div>
 
       <div class="cta-row">
-        <a class="btn amber" href="build/everardo_torres_cv_en.pdf" target="_blank" rel="noopener">📄 CV (EN)</a>
-        <a class="btn amber" href="build/everardo_torres_cv_es.pdf" target="_blank" rel="noopener">📄 CV (ES)</a>
+        <a class="btn amber" href="build/everardo_torres_cv_en.pdf" target="_blank" rel="noopener">CV (EN)</a>
+        <a class="btn amber" href="build/everardo_torres_cv_es.pdf" target="_blank" rel="noopener">CV (ES)</a>
         <a class="btn" href="https://github.com/eversuelo" target="_blank" rel="noopener">github.com/eversuelo</a>
         <a class="btn" href="https://www.linkedin.com/in/everardo-torres-822a2b180/" target="_blank" rel="noopener">linkedin</a>
       </div>
@@ -366,116 +500,156 @@
 
     <section id="about" class="block">
       <h2>cat about.md</h2>
-      <p style="margin:0 0 10px">
-        Ingeniero de software con <span style="color:var(--green)">3+ años</span> construyendo plataformas
-        <span style="color:var(--green)">SaaS B2B</span> y aplicaciones de negocio internas. Trabajo con
-        <span style="color:var(--green)">Node.js / TypeScript</span> y <span style="color:var(--green)">Vue / React</span>
-        del lado de aplicación; <span style="color:var(--green)">MongoDB, PostgreSQL, Redis</span> y brokers
-        (<span style="color:var(--green)">IBM MQ, RabbitMQ, MQTT</span>) del lado de integración.
+      <p class="lede">
+        Opero la infraestructura de un <span class="hl">SaaS B2B en producción</span> que presenta declaraciones
+        ante la aduana de EE.&nbsp;UU.: <span class="hl">Azure / AKS</span>, <span class="hl">Terraform</span>,
+        <span class="hl">Cloudflare</span> y la mensajería que lo conecta (<span class="hl">IBM MQ, RabbitMQ</span>).
+        Llegué por el camino largo: dos años como desarrollador full stack en la misma plataforma
+        (Node.js / TypeScript, MongoDB, PostgreSQL, Redis) antes de ser el
+        <span class="hl">primer DevOps de la empresa</span>.
       </p>
-      <p style="margin:0; color:var(--muted)">
-        He puesto en producción pipelines que mueven CSV / XLSX / EDI entre servicios, resuelto fallas de flujo
-        de mensajes punta-a-punta, y apoyado a equipos pequeños de seniors y juniors. Actualmente aprendiendo
-        fundamentos de C# / .NET.
+      <p class="lede dim">
+        Por eso opero servicios que yo mismo escribí. He puesto en producción pipelines que mueven
+        CSV / XLSX / EDI entre sistemas, diagnosticado fallas de mensajería de punta a punta y ensayado cambios
+        riesgosos en laboratorio antes de tocar producción. En paralelo termino mi tesis sobre harnesses para
+        agentes de IA (memoria, ADRs, MCP).
       </p>
     </section>
 
-    <section id="cv" class="block">
-      <h2>less cv.txt</h2>
-      <div class="grid two">
-        <div>
-          <dl class="kv">
-            <dt>NAME</dt>
-            <dd>José Everardo Torres Orozco</dd>
-            <dt>LOCATION</dt>
-            <dd>Zapopan, Jalisco — México</dd>
-            <dt>EMAIL</dt>
-            <dd><a href="mailto:everardo.03.04.99@gmail.com">everardo.03.04.99@gmail.com</a></dd>
-            <dt>PHONE</dt>
-            <dd>+52 33 1573 5108</dd>
-            <dt>WEB</dt>
-            <dd><a href="https://everardotorres.com" target="_blank" rel="noopener">everardotorres.com</a></dd>
-            <dt>LANGUAGES</dt>
-            <dd>Español (nativo) · Inglés B2</dd>
-          </dl>
+    <section id="stack" class="block">
+      <h2>cat stack.yaml</h2>
+      <!-- profile-data:start:stack -->
+      <dl class="layers">
+        <div class="layer">
+          <dt>NUBE E INFRAESTRUCTURA</dt>
+          <dd><div class="tags">
+            <span class="tag-chip hot">Azure (VMs, AKS, ACR, Storage)</span>
+            <span class="tag-chip hot">Kubernetes</span>
+            <span class="tag-chip">Terraform (plan → PR → apply)</span>
+            <span class="tag-chip">CI/CD · GitHub Actions</span>
+            <span class="tag-chip">Cloudflare (DNS/WAF)</span>
+            <span class="tag-chip">Docker · Swarm</span>
+            <span class="tag-chip">Traefik · Dokploy</span>
+          </div></dd>
         </div>
-        <div>
-          <dl class="kv">
-            <dt>LANGS & FRAMEWORKS</dt>
-            <dd>
-              <div class="tags">
-                <span class="tag-chip hot">TypeScript</span>
-                <span class="tag-chip hot">Node.js</span>
-                <span class="tag-chip hot">FeathersJS</span>
-                <span class="tag-chip">Express</span>
-                <span class="tag-chip">NestJS</span>
-                <span class="tag-chip">Vue.js</span>
-                <span class="tag-chip">React / Next.js</span>
-                <span class="tag-chip">Laravel · PHP</span>
-                <span class="tag-chip">Tailwind</span>
-                <span class="tag-chip">Python</span>
-                <span class="tag-chip">Bash</span>
-                <span class="tag-chip">C/C++</span>
-                <span class="tag-chip">C# / .NET (learning)</span>
-              </div>
-            </dd>
-            <dt>DATA & MESSAGING</dt>
-            <dd>
-              <div class="tags">
-                <span class="tag-chip hot">MongoDB</span>
-                <span class="tag-chip">PostgreSQL (Neon)</span>
-                <span class="tag-chip">MySQL</span>
-                <span class="tag-chip">Redis</span>
-                <span class="tag-chip">IBM MQ</span>
-                <span class="tag-chip">RabbitMQ</span>
-                <span class="tag-chip">MQTT (EMQX)</span>
-                <span class="tag-chip">BullMQ</span>
-                <span class="tag-chip">n8n</span>
-              </div>
-            </dd>
-            <dt>DEVOPS / IOT / PRACTICES</dt>
-            <dd>
-              <div class="tags">
-                <span class="tag-chip">Docker · Swarm</span>
-                <span class="tag-chip">Traefik</span>
-                <span class="tag-chip">Dokploy</span>
-                <span class="tag-chip">GitHub Actions</span>
-                <span class="tag-chip">Linux</span>
-                <span class="tag-chip">Cloudflare R2 / S3</span>
-                <span class="tag-chip">ESP32 + MQTT</span>
-                <span class="tag-chip">Clean Arch · DDD · TDD</span>
-                <span class="tag-chip">Agile / Scrum</span>
-              </div>
-            </dd>
-          </dl>
+        <div class="layer">
+          <dt>OBSERVABILIDAD</dt>
+          <dd><div class="tags">
+            <span class="tag-chip hot">Datadog (APM, Logs, NDM/SNMP)</span>
+            <span class="tag-chip hot">Prometheus</span>
+            <span class="tag-chip">Grafana</span>
+            <span class="tag-chip">Structured logging</span>
+          </div></dd>
         </div>
-      </div>
-      <div class="cta-row" style="margin-top:18px">
-        <a class="btn amber" href="build/everardo_torres_cv_en.pdf" target="_blank" rel="noopener">↓ descargar CV (EN)</a>
-        <a class="btn amber" href="build/everardo_torres_cv_es.pdf" target="_blank" rel="noopener">↓ descargar CV (ES)</a>
-      </div>
+        <div class="layer">
+          <dt>MENSAJERÍA Y JOBS</dt>
+          <dd><div class="tags">
+            <span class="tag-chip hot">RabbitMQ</span>
+            <span class="tag-chip hot">IBM MQ</span>
+            <span class="tag-chip">BullMQ</span>
+            <span class="tag-chip">MQTT · EMQX</span>
+            <span class="tag-chip">n8n</span>
+          </div></dd>
+        </div>
+        <div class="layer">
+          <dt>DATOS</dt>
+          <dd><div class="tags">
+            <span class="tag-chip hot">MongoDB Atlas</span>
+            <span class="tag-chip hot">PostgreSQL</span>
+            <span class="tag-chip">Redis</span>
+          </div></dd>
+        </div>
+        <div class="layer">
+          <dt>APLICACIÓN</dt>
+          <dd><div class="tags">
+            <span class="tag-chip hot">TypeScript (strict)</span>
+            <span class="tag-chip hot">Node.js</span>
+            <span class="tag-chip">FeathersJS</span>
+            <span class="tag-chip">NestJS</span>
+            <span class="tag-chip">React</span>
+            <span class="tag-chip">Vue</span>
+            <span class="tag-chip">Next.js</span>
+          </div></dd>
+        </div>
+        <div class="layer">
+          <dt>SEGURIDAD Y COMPLIANCE</dt>
+          <dd><div class="tags">
+            <span class="tag-chip hot">Auth0 / MFA</span>
+            <span class="tag-chip hot">SCF controls &amp; audit evidence</span>
+            <span class="tag-chip">Endpoint patch management</span>
+            <span class="tag-chip">Key rotation</span>
+          </div></dd>
+        </div>
+        <div class="layer">
+          <dt>REDES</dt>
+          <dd><div class="tags">
+            <span class="tag-chip hot">Cloud routers · site-to-site</span>
+            <span class="tag-chip hot">SNMP monitoring</span>
+          </div></dd>
+        </div>
+        <div class="layer">
+          <dt>DOMINIO</dt>
+          <dd><div class="tags">
+            <span class="tag-chip hot">EDI/ABI (U.S. CBP)</span>
+            <span class="tag-chip hot">CSV/XLSX/EDI/HTS pipelines</span>
+          </div></dd>
+        </div>
+      </dl>
+      <!-- profile-data:end:stack -->
+    </section>
+
+    <section id="ops" class="block">
+      <h2>cat ~/.ops/principles</h2>
+      <ol class="principles">
+        <li><b>Los cambios de infraestructura son pull requests</b><span>terraform plan → revisión → apply. Nada se aplica desde una laptop.</span></li>
+        <li><b>Cada decisión lleva su ADR</b><span>El porqué tiene que sobrevivir al código y a quien lo escribió.</span></li>
+        <li><b>Se ensaya antes de producción</b><span>Primero el laboratorio, después la ventana de mantenimiento.</span></li>
+        <li><b>Las migraciones son ledgers</b><span>inventario → backup → update → verify → rollback, con dry-run que no asume nada.</span></li>
+        <li><b>E2E antes de tocar código compartido</b><span>Sin prueba que lo cubra, no se toca.</span></li>
+      </ol>
     </section>
 
     <section id="experience" class="block">
-      <h2>cat experience.log</h2>
+      <h2>tail -f experience.log</h2>
+      <!-- profile-data:start:experience -->
       <div class="xp-list">
-
         <article class="xp-entry">
           <header class="xp-head">
             <div>
-              <div class="xp-role">Desarrollador Full Stack</div>
-              <div class="xp-org">Customs City Platform <span class="xp-ctx">— Contratista remoto · Toronto, CA</span></div>
+              <div class="xp-role">Desarrollador Full Stack → DevOps Engineer (primer DevOps de la empresa)</div>
+              <div class="xp-org">Customs City Platform <span class="xp-ctx">— Contratista remoto · empresa con sede en Toronto, Canadá</span></div>
             </div>
             <div class="xp-date">Abr 2024 → Actual</div>
           </header>
+          <p class="lede dim" style="font-size:13px">SaaS aduanal multi-tenant sobre Azure/AKS que presenta declaraciones ante CBP (EE.UU.) y CBSA (Canadá). Entré como desarrollador full stack (Node.js/TypeScript, FeathersJS, MongoDB Atlas, Redis, BullMQ) y tras dos años pasé a ser el primer DevOps de la empresa.</p>
           <ul class="xp-bullets">
-            <li>Desarrollo y mantengo una plataforma <b>SaaS multi-tenant</b> de gestión aduanal para presentaciones ante CBP (EE.UU.) sobre <b>FeathersJS</b> (Node.js + TypeScript), <b>MongoDB</b> y <b>Redis</b>; cubre entry summaries, statements, documentos y clasificaciones HTS.</li>
-            <li>Escribo <b>aggregation pipelines</b> de MongoDB que cruzan múltiples colecciones del dominio aduanal para generar reportes de conciliación y exportaciones CSV con eventos de pago CBP, números MBOL/HBOL y flags PGA/FDA.</li>
-            <li>Diagnostico fallas de flujo de mensajes con CBP entre <b>IBM MQ</b> y <b>RabbitMQ</b>: reinicios de sender channels, caídas de VPN, profundidad de colas y monitoreo de procesos con <code>pm2</code>; documenté el flujo de resolución de problemas para el equipo.</li>
-            <li>Construí un <b>File Manager</b> en el navegador que ingesta CSV/XLSX, los procesa dentro de <b>Web Workers</b>, valida los registros y envía los JSON al API; también escribí hooks reutilizables de FeathersJS para validación, autorización por rol y metadata de auditoría.</li>
+            <li>Opero la infraestructura de la plataforma: Azure (VMs, AKS, ACR, Storage), Cloudflare (DNS/WAF), la red y la mensajería (IBM MQ, RabbitMQ), con los cambios de infraestructura en Terraform bajo un flujo plan → PR → apply.</li>
+            <li>Dueño técnico de la evaluación de Datadog (Infrastructure, Logs, APM, Data Streams Monitoring para RabbitMQ y RUM), contra un OKR de consolidar cuatro herramientas de monitoreo en una sola plataforma.</li>
+            <li>Ejecuté la rotación de llaves de acceso de Azure Storage y el endurecimiento de acceso público para cuentas que respaldan una VM de procesamiento de mensajes que no se puede reiniciar; medí el comportamiento de reconexión SMB en un laboratorio propio antes de aplicarlo en ventana de mantenimiento.</li>
+            <li>Diagnostiqué fallas de flujo de mensajes entre IBM MQ y RabbitMQ, documenté el procedimiento, y entregué una auditoría de compatibilidad con MongoDB Atlas 8 y Feathers v5 con una hoja de ruta de migración por fases.</li>
+            <li>Llevo las tareas de seguridad y cumplimiento de la plataforma: evidencias para controles SCF, parcheo de endpoints y MFA.</li>
+            <li>Diseñé un log de auditoría append-only validado con Zod en MongoDB para unificar tres rutas de ingesta ETL que coexistían, y escalé un hueco a nivel plataforma donde los cambios de artículo habían dejado de auditarse.</li>
+            <li>Construí un módulo de ingesta de CSV/XLSX en el navegador con Web Workers y validación fila por fila, más hooks reutilizables de validación, autorización por roles y metadatos de auditoría.</li>
+            <li>Escribí pipelines de agregación en MongoDB para reportes de conciliación de entradas ante CBP, y corregí regresiones de rendimiento en actualizaciones asíncronas por lotes bajo mayor carga.</li>
           </ul>
         </article>
-
+        <article class="xp-entry">
+          <header class="xp-head">
+            <div>
+              <div class="xp-role">Desarrollador Full Stack freelance</div>
+              <div class="xp-org">AtmosphereCraft <span class="xp-ctx">— Marca propia · varios clientes, México, remoto</span></div>
+            </div>
+            <div class="xp-date">2022 → Actual</div>
+          </header>
+          <p class="lede dim" style="font-size:13px">Mi marca freelance. Bajo ella desarrollo Schoolar / IECP, mi propio SaaS, y trabajo técnico y de cliente para terceros.</p>
+          <ul class="xp-bullets">
+            <li>Schoolar / IECP — mi SaaS multi-tenant de gestión escolar, en producción en iecp.mx: campus, grupos, profesores, alumnos, horarios y pagos con modelo de dominio tenant-aware y control de acceso por roles.</li>
+            <li>GoalTime — plataforma de telemetría GPS/IoT para operaciones agrícolas: dispositivos ESP32 publican por MQTT a un broker EMQX, sobre Docker Swarm con Traefik y Let's Encrypt.</li>
+            <li>LexAI — arquitectura del sistema y documentación para interesados de un asistente legal con IA para despachos mexicanos. No pasó de la fase de arquitectura.</li>
+            <li>Asistente de cotizaciones con recuperación aumentada — MVP con rutas de API en Next.js, tool use de Anthropic validado con esquemas Zod y PostgreSQL con pgvector.</li>
+            <li>Sitios para clientes: Sonido Emotions (servicios de DJ y sonido para eventos) y Rent-Audio (renta de equipo de audio).</li>
+          </ul>
+        </article>
         <article class="xp-entry">
           <header class="xp-head">
             <div>
@@ -484,51 +658,83 @@
             </div>
             <div class="xp-date">Feb 2023 → Feb 2024</div>
           </header>
+          <p class="lede dim" style="font-size:13px">Sistema interno de cotización y gestión de proyectos para los equipos de ventas y operaciones.</p>
           <ul class="xp-bullets">
-            <li>Construí funcionalidades para un sistema interno de cotizaciones y gestión de proyectos en <b>Laravel</b>, <b>Vue.js</b> y <b>MySQL</b>, usado por los equipos de ventas y operaciones.</li>
-            <li>Implementé endpoints REST (Laravel Resources, Form Requests, Eloquent) y componentes Vue para flujos de cotización, aprobación, búsqueda y filtros; contribuí con refactors, code reviews y pruebas automatizadas básicas.</li>
+            <li>Endpoints REST con Laravel (Resources, Form Requests, Eloquent, Sanctum) y componentes en Vue.js para los flujos de cotización, aprobación, búsqueda y filtrado.</li>
+            <li>Cambios de esquema, refactors, code reviews y pruebas automatizadas dentro de un flujo ágil basado en Git y pull requests.</li>
           </ul>
         </article>
-
-        <article class="xp-entry">
-          <header class="xp-head">
-            <div>
-              <div class="xp-role">Desarrollador de Software · Freelance</div>
-              <div class="xp-org">Clientes diversos <span class="xp-ctx">— México, remoto</span></div>
-            </div>
-            <div class="xp-date">2022 → Actual</div>
-          </header>
-          <ul class="xp-bullets">
-            <li>Diseño y desarrollo el MVP de un <b>SaaS multi-tenant</b> de gestión escolar (<a href="https://iecp.mx" target="_blank" rel="noopener">iecp.mx</a>): front en <b>Next.js</b>, back en <b>Node.js</b> y <b>PostgreSQL</b> con esquemas por tenant (campus, salones, grupos, alumnos, horarios y pagos).</li>
-            <li>Trabajo en una plataforma de <b>tracking IoT/GPS</b> para agricultura (<i>GoalTime</i>, en desarrollo): dispositivos <b>ESP32</b> vía <b>MQTT</b> contra un broker <b>EMQX</b>, APIs en FeathersJS, y un servicio en Node que usa el system topic <code>$events/message_delivered</code> para confirmar entrega de comandos. Corre en Docker Swarm con Dokploy, Traefik y Let's Encrypt.</li>
-            <li>Levanto despliegues con <b>Docker sobre VPS</b> (Traefik, Dokploy, GitHub Actions) y depuro problemas multi-stack: ruteo de Traefik, healthchecks y back-pressure en colas.</li>
-          </ul>
-        </article>
-
       </div>
+      <!-- profile-data:end:experience -->
     </section>
 
     <section id="education" class="block">
       <h2>cat education.txt</h2>
+      <!-- profile-data:start:education -->
       <article class="xp-entry">
         <header class="xp-head">
           <div>
             <div class="xp-role">Ingeniería en Computación</div>
-            <div class="xp-org">Universidad Michoacana de San Nicolás de Hidalgo <span class="xp-ctx">— Morelia, México</span></div>
+            <div class="xp-org">Universidad Michoacana de San Nicolás de Hidalgo (UMSNH) <span class="xp-ctx">— Morelia, Michoacán, México</span></div>
           </div>
-          <div class="xp-date">Titulación: Jun 2026</div>
+          <div class="xp-date">Tesis en curso</div>
         </header>
-        <p style="margin:8px 0 0; color:var(--muted); font-size:13px">
-          Tesis (en curso): <i>"Integración de TDD, Domain-Driven Design y Clean Architecture en un Sistema de Gestión Académica con bases de datos relacionales."</i>
+        <p class="lede dim" style="font-size:13px">
+          Materias concluidas; tesis en curso. Tesis: <i>«Cómo la memoria, las ADRs y un mapa de software pueden guiar el desarrollo por IA mediante un harness»</i> — proyecto <b>aitl-js</b>, asesor Dr. José Ortiz Béjar.
         </p>
       </article>
+      <!-- profile-data:end:education -->
+    </section>
+
+    <section id="learning" class="block">
+      <h2>cat learning.txt</h2>
+      <!-- profile-data:start:learning -->
+      <ul class="learn">
+        <li><b>C# / .NET</b><span>backend empresarial → <a href="https://github.com/eversuelo/learning-c-sharp" target="_blank" rel="noopener">eversuelo/learning-c-sharp</a></span></li>
+        <li><b>Cloud-native networking</b><span>redes cloud-native → <a href="https://github.com/eversuelo/devops-docs" target="_blank" rel="noopener">eversuelo/devops-docs</a></span></li>
+        <li><b>Mobile (React Native, Flutter)</b><span>móvil</span></li>
+        <li><b>Game engines (Unity / Unreal)</b><span>arquitectura de engines</span></li>
+      </ul>
+      <!-- profile-data:end:learning -->
     </section>
 
     <section id="repos" class="block">
       <h2>ls -la ~/repos</h2>
-      <div id="reposContainer">
-        <div class="repo-loading">// fetching repos…</div>
+      <!-- profile-data:start:projects -->
+      <div class="proj-list">
+        <article class="proj">
+          <div class="proj-head"><span class="proj-name"><a href="https://github.com/eversuelo/aitl-harness-mcp" target="_blank" rel="noopener">~/aitl-js</a></span><span class="st active">ACTIVO</span></div>
+          <p class="proj-tag">Harness agnóstico de proveedor para desarrollo de software asistido por IA.</p>
+          <p class="proj-meta">TypeScript · MongoDB · BullMQ · Redis · MCP</p>
+        </article>
+        <article class="proj">
+          <div class="proj-head"><span class="proj-name">~/Schoolar / IECP</span><span class="st live">EN PRODUCCIÓN</span></div>
+          <p class="proj-tag">SaaS multi-tenant de gestión escolar, en producción.</p>
+          <p class="proj-meta">NestJS · PostgreSQL · Drizzle ORM · Auth0 · BullMQ &nbsp;|&nbsp; repo privado &nbsp;|&nbsp; <a href="https://iecp.mx" target="_blank" rel="noopener">iecp.mx</a></p>
+        </article>
+        <article class="proj">
+          <div class="proj-head"><span class="proj-name">~/Be Question</span><span class="st active">ACTIVO</span></div>
+          <p class="proj-tag">Plataforma de estudio construida sobre un grafo de conceptos.</p>
+          <p class="proj-meta">NestJS · MongoDB · Mongoose · Next.js · React &nbsp;|&nbsp; repo privado</p>
+        </article>
+        <article class="proj">
+          <div class="proj-head"><span class="proj-name"><a href="https://github.com/eversuelo/devops-docs" target="_blank" rel="noopener">~/devops-docs</a></span><span class="st active">ACTIVO</span></div>
+          <p class="proj-tag">Material de formación en redes, Azure y Git, con laboratorios reproducibles.</p>
+          <p class="proj-meta">Linux netns · Docker Compose · Cisco IOS · tc netem · reveal.js</p>
+        </article>
+        <article class="proj">
+          <div class="proj-head"><span class="proj-name">~/Live Chat Platform</span><span class="st">TERMINADO</span></div>
+          <p class="proj-tag">Servidor de chat concurrente sobre Netty.</p>
+          <p class="proj-meta">Java · Netty · WebSocket · JDBC · JUnit 5 &nbsp;|&nbsp; repo privado</p>
+        </article>
       </div>
+      <!-- profile-data:end:projects -->
+
+      <details class="more" id="allRepos">
+        <summary>ls -la --all &nbsp;# todos los repos públicos</summary>
+        <p class="note"># Se cargan desde la API de GitHub al abrir. Los repos de curso y práctica van aparte: no son portafolio.</p>
+        <div id="reposContainer"></div>
+      </details>
     </section>
 
     <section id="contact" class="block">
@@ -543,26 +749,29 @@
     </section>
 
     <footer class="foot">
-      <span id="footer-line">
-        <a href="https://everardotorres.com" target="_blank" rel="noopener">everardotorres.com</a>
-        · github mirror · &copy; <span id="year"></span> Everardo Torres
-      </span>
+      <a href="https://everardotorres.com" target="_blank" rel="noopener">everardotorres.com</a>
+      · lab · &copy; <span id="year"></span> Everardo Torres
     </footer>
   </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Typed-style boot lines
+    // Líneas del prompt. Con prefers-reduced-motion se muestra una sola, fija.
     (function () {
       const lines = [
-        'whoami → full-stack developer',
-        'cat /etc/role → Web Developer @ FlexBPO',
-        'ping everardotorres.com … 200 OK',
+        'whoami → devops engineer · ex full-stack',
+        'cat /etc/role → DevOps Engineer @ Customs City Platform',
+        'terraform plan   # → PR → apply',
+        'kubectl get nodes -o wide   # AKS',
         'open https://everardotorres.com   # ← main site',
       ];
       const el = document.getElementById('typed');
       if (!el) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = lines[0];
+        return;
+      }
       let i = 0, j = 0, deleting = false;
       function tick() {
         const line = lines[i];
@@ -585,31 +794,27 @@
       tick();
     })();
 
-    // Repos
-    const container = document.getElementById('reposContainer');
-    function renderRepos(repos) {
-      container.innerHTML = '';
-      repos.sort((a, b) => {
-        if (b.stargazers_count !== a.stargazers_count) return b.stargazers_count - a.stargazers_count;
-        if (b.forks_count !== a.forks_count) return b.forks_count - a.forks_count;
-        return new Date(b.updated_at) - new Date(a.updated_at);
-      });
-      let lastUpdate = null;
-      repos.forEach(repo => {
-        if (repo.name === 'eversuelo.github.io') {
-          lastUpdate = new Date(repo.updated_at).toLocaleDateString('es-ES');
-        }
-        const card = document.createElement('a');
-        card.href = repo.html_url;
-        card.target = '_blank';
-        card.rel = 'noopener';
-        card.className = 'repo-card';
+    // Listado completo de repos: solo se pide al abrir el <details>, así la
+    // página no gasta la cuota anónima de la API de GitHub en cada visita.
+    (function () {
+      const box = document.getElementById('allRepos');
+      const container = document.getElementById('reposContainer');
+      if (!box || !container) return;
+      const LEARNING = new Set(['learning', 'course']);
+      let loaded = false;
+
+      function card(repo) {
+        const a = document.createElement('a');
+        a.href = repo.html_url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.className = 'repo-card';
         const name = document.createElement('div');
         name.className = 'name';
         name.textContent = '~/' + repo.name;
         const desc = document.createElement('div');
         desc.className = 'desc';
-        desc.textContent = repo.description || '# no description';
+        desc.textContent = repo.description || '# sin descripción';
         const meta = document.createElement('div');
         meta.className = 'meta';
         if (repo.language) {
@@ -617,49 +822,55 @@
           lang.textContent = repo.language;
           meta.appendChild(lang);
         }
-        const stars = document.createElement('span');
-        stars.className = 'star';
-        stars.textContent = '★ ' + repo.stargazers_count;
-        meta.appendChild(stars);
-        const forks = document.createElement('span');
-        forks.textContent = '⑂ ' + repo.forks_count;
-        meta.appendChild(forks);
         const upd = document.createElement('span');
-        upd.textContent = new Date(repo.updated_at).toLocaleDateString('es-ES');
+        upd.textContent = 'push ' + new Date(repo.pushed_at).toLocaleDateString('es-MX');
         meta.appendChild(upd);
-        card.appendChild(name);
-        card.appendChild(desc);
-        card.appendChild(meta);
-        container.appendChild(card);
-      });
-      if (lastUpdate) {
-        const f = document.getElementById('footer-line');
-        f.innerHTML = '<a href="https://everardotorres.com" target="_blank" rel="noopener">everardotorres.com</a> · last sync ' + lastUpdate + ' · &copy; ' + new Date().getFullYear() + ' Everardo Torres';
+        a.append(name, desc, meta);
+        return a;
       }
-    }
 
-    fetch('https://devever.com.mx/api/repositories/eversuelo', { mode: 'cors' })
-      .then(r => {
-        if (!r.ok) return r.json().then(err => { throw new Error('Error ' + r.status + ': ' + (err.message || '')); });
-        return r.json();
-      })
-      .then(repos => {
-        if (!Array.isArray(repos)) throw new Error('Respuesta inválida');
-        renderRepos(repos);
-      })
-      .catch(err => {
-        // Fallback: use GitHub public API directly
-        fetch('https://api.github.com/users/eversuelo/repos?per_page=100&sort=updated')
-          .then(r => r.json())
-          .then(repos => {
-            if (!Array.isArray(repos)) throw new Error('GitHub API también falló');
-            renderRepos(repos);
+      function group(title, repos) {
+        if (!repos.length) return;
+        const h = document.createElement('div');
+        h.className = 'repo-group';
+        h.textContent = '// ' + title + ' (' + repos.length + ')';
+        container.appendChild(h);
+        repos.forEach((r) => container.appendChild(card(r)));
+      }
+
+      function message(cls, text) {
+        container.textContent = '';
+        const d = document.createElement('div');
+        d.className = cls;
+        d.textContent = text;
+        container.appendChild(d);
+      }
+
+      box.addEventListener('toggle', function () {
+        if (!box.open || loaded) return;
+        loaded = true;
+        message('repo-loading', '// fetching repos…');
+        fetch('https://api.github.com/users/eversuelo/repos?per_page=100&sort=pushed', {
+          headers: { Accept: 'application/vnd.github+json' },
+        })
+          .then((r) => {
+            if (!r.ok) throw new Error('GitHub API ' + r.status);
+            return r.json();
           })
-          .catch(e => {
-            container.innerHTML = '<div class="repo-error">// error al cargar repos: ' + (err.message || 'unknown') + '</div>';
-            console.error(err, e);
+          .then((repos) => {
+            if (!Array.isArray(repos)) throw new Error('respuesta inválida');
+            const own = repos.filter((r) => !r.fork && !r.archived);
+            const isLearning = (r) => (r.topics || []).some((t) => LEARNING.has(t));
+            container.textContent = '';
+            group('proyectos y tesis', own.filter((r) => !isLearning(r)));
+            group('curso y práctica', own.filter(isLearning));
+          })
+          .catch((err) => {
+            loaded = false; // permite reintentar al volver a abrir
+            message('repo-error', '// no se pudieron cargar los repos: ' + err.message);
           });
       });
+    })();
   </script>
 </body>
 </html>
